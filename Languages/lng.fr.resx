@@ -135,6 +135,8 @@ mode copie</value></data>
   <data name="Alle Dateien" xml:space="preserve"><value>Tous les fichiers</value></data>
   <data name="Bilder importieren" xml:space="preserve"><value>Importer des images</value></data>
   <data name="Importieren fehlgeschlagen." xml:space="preserve"><value>Échec de l'importation.</value></data>
+  <data name="Nur Bilddateien lassen sich importieren." xml:space="preserve"><value>Seuls les fichiers image peuvent être importés.</value></data>
+  <data name="Übersprungen – kein lesbares Bild (etwa eine PDF-Datei):" xml:space="preserve"><value>Ignorés – pas une image lisible (par exemple un fichier PDF) :</value></data>
   <data name="Seite bearbeitet übernommen ({0} × {1} Pixel)" xml:space="preserve"><value>Page modifiée appliquée ({0} × {1} pixels)</value></data>
   <data name="Noch keine Seiten" xml:space="preserve"><value>Pas encore de pages</value></data>
   <data name="1 Seite" xml:space="preserve"><value>1 page</value></data>

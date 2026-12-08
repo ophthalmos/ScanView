@@ -353,6 +353,22 @@ internal static class ScanService
         return path;
     }
 
+    /// <summary>True, wenn GDI+ die Datei als Bild öffnen kann (nur die Kopfdaten) – eine PDF-Datei etwa nicht.
+    /// Vor dem Import prüfen: LoadThumbnail würde sonst mit „Parameter is not valid" abbrechen.</summary>
+    public static bool IsReadableImage(string path)
+    {
+        try
+        {
+            using var stream = File.OpenRead(path);
+            using var image = Image.FromStream(stream, false, false);
+            return image.Width > 0 && image.Height > 0;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or OutOfMemoryException or ExternalException)
+        {
+            return false;
+        }
+    }
+
     /// <summary>Verkleinerte, von der Datei gelöste Kopie für die Miniaturansicht — hält statt des
     /// vollen Scans (~25 MB je Farbseite) nur wenige MB im Speicher. Alle Qualitätspfade (OCR,
     /// PDF, Druck, Zuschneiden) laden weiterhin das Original über LoadUnlocked.</summary>

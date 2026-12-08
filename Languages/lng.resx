@@ -135,6 +135,8 @@ beenden</value></data>
   <data name="Alle Dateien" xml:space="preserve"><value>Alle Dateien</value></data>
   <data name="Bilder importieren" xml:space="preserve"><value>Bilder importieren</value></data>
   <data name="Importieren fehlgeschlagen." xml:space="preserve"><value>Importieren fehlgeschlagen.</value></data>
+  <data name="Nur Bilddateien lassen sich importieren." xml:space="preserve"><value>Nur Bilddateien lassen sich importieren.</value></data>
+  <data name="Übersprungen – kein lesbares Bild (etwa eine PDF-Datei):" xml:space="preserve"><value>Übersprungen – kein lesbares Bild (etwa eine PDF-Datei):</value></data>
   <data name="Seite bearbeitet übernommen ({0} × {1} Pixel)" xml:space="preserve"><value>Seite bearbeitet übernommen ({0} × {1} Pixel)</value></data>
   <data name="Noch keine Seiten" xml:space="preserve"><value>Noch keine Seiten</value></data>
   <data name="1 Seite" xml:space="preserve"><value>1 Seite</value></data>

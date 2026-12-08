@@ -135,6 +135,8 @@ mode</value></data>
   <data name="Alle Dateien" xml:space="preserve"><value>All files</value></data>
   <data name="Bilder importieren" xml:space="preserve"><value>Import images</value></data>
   <data name="Importieren fehlgeschlagen." xml:space="preserve"><value>Import failed.</value></data>
+  <data name="Nur Bilddateien lassen sich importieren." xml:space="preserve"><value>Only image files can be imported.</value></data>
+  <data name="Übersprungen – kein lesbares Bild (etwa eine PDF-Datei):" xml:space="preserve"><value>Skipped – not a readable image (for example a PDF file):</value></data>
   <data name="Seite bearbeitet übernommen ({0} × {1} Pixel)" xml:space="preserve"><value>Edited page applied ({0} × {1} pixels)</value></data>
   <data name="Noch keine Seiten" xml:space="preserve"><value>No pages yet</value></data>
   <data name="1 Seite" xml:space="preserve"><value>1 page</value></data>

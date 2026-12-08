@@ -118,7 +118,7 @@ public partial class MainForm : Form, IMessageFilter
             thumbWidth = Math.Max(ThumbWidths[0], settings.ThumbWidth);
             selectedScannerId = settings.ScannerId; // zuletzt benutzter Scanner; geprüft wird erst beim Scannen
             selectedScannerName = settings.ScannerName;
-            foreach (var file in settings.PageFiles.Where(File.Exists)) { AddPage(file); } // „Seiten behalten"
+            foreach (var file in settings.PageFiles.Where(f => File.Exists(f) && ScanService.IsReadableImage(f))) { AddPage(file); } // „Seiten behalten"
             Select(null);
             if (stiDeviceId != null) // Start über die Scanner-Taste: das auslösende Gerät verwenden und sofort scannen
             {
@@ -842,18 +842,28 @@ public partial class MainForm : Form, IMessageFilter
             Title = Lng.T("Bilder importieren"),
         };
         if (dialog.ShowDialog(this) != DialogResult.OK) { return; }
+        // Über „Alle Dateien" lässt sich alles wählen, etwa eine PDF-Datei – was kein lesbares Bild ist, überspringen und nennen
+        var skipped = dialog.FileNames.Where(f => !ScanService.IsReadableImage(f)).ToList();
+        var files = dialog.FileNames.Except(skipped).ToArray();
+        if (skipped.Count > 0)
+        {
+            TaskDlg.MsgTaskDlg(Handle, Lng.T("Nur Bilddateien lassen sich importieren."),
+                Lng.T("Übersprungen – kein lesbares Bild (etwa eine PDF-Datei):") + "\n" + string.Join("\n", skipped.Select(Path.GetFileName)),
+                TaskDialogIcon.Warning);
+            if (files.Length == 0) { return; }
+        }
         // Bilder ohne Papierformat (kleine Grafiken, Screenshots) ergäben winzige PDF-Seiten — einmal je Import nachfragen
-        var offFormat = dialog.FileNames.Where(IsOffPaperFormat).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var offFormat = files.Where(IsOffPaperFormat).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var fitToPage = false;
         var (formatName, formatMm, formatFromScanArea) = ImportPageFormat;
         if (offFormat.Count > 0)
         {
-            var answer = TaskDlg.FitToPageTaskDlg(Handle, Icon, formatName, formatFromScanArea, offFormat.Count, dialog.FileNames.Length);
+            var answer = TaskDlg.FitToPageTaskDlg(Handle, Icon, formatName, formatFromScanArea, offFormat.Count, files.Length);
             if (answer == null) { return; }
             fitToPage = answer.Value;
         }
         List<string> imported = []; // der ganze Import ist EIN Rückgängig-Schritt
-        foreach (var file in dialog.FileNames)
+        foreach (var file in files)
         {
             var copy = Path.Combine(sessionFolder, $"scan_{++scanCounter:D3}{Path.GetExtension(file).ToLowerInvariant()}");
             try
