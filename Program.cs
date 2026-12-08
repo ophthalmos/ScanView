@@ -11,6 +11,8 @@ internal static class Program
         // PDFsharp steht seit 6.5 unter AGPL-3.0 oder einer kommerziellen Lizenz; ohne Wahl wirft jedes new PdfDocument()
         // eine PdfSharpLicenseException. ScanView ist quelloffen und steht deshalb ebenfalls unter der AGPL (wie PDFlight).
         PdfSharp.PdfSharpLicense.SetAgplLicense();
+        // Texterkennung für andere Programme (PDFlight): ohne Fenster und vor der Einmal-Sperre, läuft also auch neben einer offenen Instanz
+        if (args.Length > 0 && string.Equals(args[0], "ocr", StringComparison.OrdinalIgnoreCase)) { Environment.Exit(OcrCommand.Run(args[1..])); }
         var selfTest = args.Contains("--selftest");
         // Scanner-Taste: Windows startet ScanView mit /StiDevice:<WIA-DeviceID> /StiEvent:<GUID>
         var stiDevice = args.FirstOrDefault(a => a.StartsWith("/StiDevice:", StringComparison.OrdinalIgnoreCase))?["/StiDevice:".Length..];

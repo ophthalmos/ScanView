@@ -92,6 +92,11 @@ Root: HKLM; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Autoplay
 Root: HKLM; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\WIA_{#stiEventGuid}"; ValueType: string; ValueName: "DefaultIcon"; ValueData: "sti.dll,0"
 Root: HKLM; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\WIA_{#stiEventGuid}"; ValueType: string; ValueName: "InitCmdLine"; ValueData: "/WiaCmd;{app}\{#appName}.exe /StiDevice:%1 /StiEvent:%2;"
 Root: HKLM; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers\Handlers\WIA_{#stiEventGuid}"; ValueType: string; ValueName: "Provider"; ValueData: "{#appName}"
+; App Paths: hier finden andere Programme ScanView.exe. OcrInterface = 1 meldet die Kommandozeile "ocr" (PDFlight) -
+; ein aelteres ScanView ohne sie wuerde "ScanView.exe ocr ..." als normalen Start verstehen und sein Fenster oeffnen.
+Root: HKLM; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\{#appName}.exe"; ValueType: string; ValueName: ""; ValueData: "{app}\{#appName}.exe"; Flags: uninsdeletekey
+Root: HKLM; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\{#appName}.exe"; ValueType: string; ValueName: "Path"; ValueData: "{app}"
+Root: HKLM; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\{#appName}.exe"; ValueType: dword; ValueName: "OcrInterface"; ValueData: "1"
 
 [Files]
 Source: "{#releaseDir}\*"; Excludes: "*.pdb,selftest*.png"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs

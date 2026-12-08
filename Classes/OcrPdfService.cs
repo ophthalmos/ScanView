@@ -59,8 +59,10 @@ internal static class OcrPdfService
     /// <summary>Erstellt aus den TIFF-Scans eine durchsuchbare PDF; progress meldet (fertige Seite,
     /// Gesamtzahl) und kann aus BELIEBIGEN Threads kommen. Die Seiten werden PARALLEL erkannt —
     /// die Texterkennung selbst ist der einzige nennenswerte Kostenpunkt (~2,6 s je volle Seite),
-    /// Engine-Initialisierung ist mit ~0,03 s vernachlässigbar, daher eine Engine je Seite.</summary>
-    public static void CreateSearchablePdf(IReadOnlyList<string> tiffFiles, string outputPdf, string language, int jpgQuality, Action<int, int>? progress, PdfMeta? meta = null)
+    /// Engine-Initialisierung ist mit ~0,03 s vernachlässigbar, daher eine Engine je Seite.
+    /// <paramref name="textOnly"/>: nur die unsichtbare Textschicht, ohne Bild – für Programme, die sie über ihre eigene Seite legen
+    /// (Kommandozeile „ocr --text-only“, s. <see cref="OcrCommand"/>); die Seitengröße folgt weiter aus Bildgröße und Auflösung.</summary>
+    public static void CreateSearchablePdf(IReadOnlyList<string> tiffFiles, string outputPdf, string language, int jpgQuality, Action<int, int>? progress, PdfMeta? meta = null, bool textOnly = false)
     {
         TesseractEnviornment.CustomSearchPath = Path.Combine(AppContext.BaseDirectory, "x64"); // native DLLs des NuGet-Pakets
         var pagePdfs = new string[tiffFiles.Count];
@@ -71,7 +73,7 @@ internal static class OcrPdfService
                 new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>
             {
                 var pdfBase = Path.Combine(Path.GetTempPath(), "ScanView_" + Guid.NewGuid().ToString("N"));
-                using (var renderer = ResultRenderer.CreatePdfRenderer(pdfBase, TessData, false))
+                using (var renderer = ResultRenderer.CreatePdfRenderer(pdfBase, TessData, textOnly))
                 using (renderer.BeginDocument("ScanView"))
                 {
                     using var pix = Pix.LoadFromFile(tiffFiles[i]);
