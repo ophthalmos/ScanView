@@ -6,11 +6,13 @@ namespace ScanView.Classes;
 /// <code>
 /// ScanView.exe ocr [--lang deu+eng] [--text-only] --out &lt;Ziel.pdf&gt; &lt;Bild1&gt; [&lt;Bild2&gt; …]
 /// ScanView.exe ocr --list-langs
+/// ScanView.exe ocr --default-lang
 /// </code>
 /// Bilder: alles, was Leptonica lesen kann (PNG, TIFF, JPEG …), je Bild eine Seite in dieser Reihenfolge; die Auflösung kommt aus der
 /// Datei (sonst 300 dpi). Ohne <c>--lang</c> gilt die in ScanView eingestellte Sprache. <c>--text-only</c>: nur die unsichtbare
 /// Textschicht ohne Bild. Ausgaben für das aufrufende Programm (keine Benutzertexte – wie beim TWAIN-Helfer übersetzt der Aufrufer die
-/// Exit-Codes): stdout je fertige Seite „page n/m“, bei <c>--list-langs</c> je Zeile ein Sprachcode; stderr eine Zeile Fehlerbeschreibung.
+/// Exit-Codes): stdout je fertige Seite „page n/m“, bei <c>--list-langs</c> je Zeile ein Sprachcode, bei <c>--default-lang</c> eine Zeile mit der eingestellten Sprache (z. B. „deu+eng“; seit
+/// 09.12.2026 – PDFlight nennt sie in seiner Rückfrage); stderr eine Zeile Fehlerbeschreibung.
 /// Abbrechen = Prozess beenden; eine halbe Ausgabedatei bleibt dann nicht liegen, weil sie erst am Ende geschrieben wird.</summary>
 internal static class OcrCommand
 {
@@ -24,6 +26,7 @@ internal static class OcrCommand
         string? language = null, output = null;
         var textOnly = false;
         var listLanguages = false;
+        var defaultLanguage = false;
         List<string> images = [];
         for (var i = 0; i < args.Length; i++)
         {
@@ -33,6 +36,7 @@ internal static class OcrCommand
                 case "--out" when i + 1 < args.Length: output = args[++i]; break;
                 case "--text-only": textOnly = true; break;
                 case "--list-langs": listLanguages = true; break;
+                case "--default-lang": defaultLanguage = true; break;
                 default:
                     if (args[i].StartsWith("--", StringComparison.Ordinal)) { return Fail(ExitUsage, "unknown or incomplete option: " + args[i]); }
                     images.Add(args[i]);
@@ -42,6 +46,12 @@ internal static class OcrCommand
         if (listLanguages)
         {
             foreach (var code in OcrLanguages.Installed()) { Console.Out.WriteLine(code); }
+            Console.Out.Flush();
+            return ExitOk;
+        }
+        if (defaultLanguage)
+        {
+            Console.Out.WriteLine(AppSettings.Load().OcrLanguage);
             Console.Out.Flush();
             return ExitOk;
         }
