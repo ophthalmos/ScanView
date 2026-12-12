@@ -57,8 +57,8 @@ Name: es; MessagesFile: "compiler:Languages\Spanish.isl"
 [Messages]
 de.ConfirmUninstall=Bist du sicher, dass du %1 und alle zugehörigen Komponenten entfernen möchtest? Vor einem Update ist keine Deinstallation erforderlich.
 en.ConfirmUninstall=Are you sure you want to remove %1 and all of its components? You do not need to uninstall before an update.
-fr.ConfirmUninstall=Voulez-vous vraiment supprimer %1 et tous ses composants ? Une désinstallation n'est pas nécessaire avant une mise à jour.
-es.ConfirmUninstall=¿Seguro que desea quitar %1 y todos sus componentes? No es necesario desinstalar antes de una actualización.
+fr.ConfirmUninstall=Veux-tu vraiment supprimer %1 et tous ses composants ? Une désinstallation n'est pas nécessaire avant une mise à jour.
+es.ConfirmUninstall=¿Seguro que quieres quitar %1 y todos sus componentes? No es necesario desinstalar antes de una actualización.
 
 [CustomMessages]
 de.Run={#appName} starten
@@ -69,10 +69,10 @@ en.DesktopIcon=Create a desktop shortcut
 en.VCRedistMissing=The Visual C++ Redistributable (x64) was not found.%n%n{#appName} needs it for text recognition (Tesseract). Please download it from:%nhttps://aka.ms/vs/17/release/vc_redist.x64.exe%n%nSetup will continue anyway.
 fr.Run=Lancer {#appName}
 fr.DesktopIcon=Créer un raccourci sur le Bureau
-fr.VCRedistMissing=Le Visual C++ Redistributable (x64) est introuvable.%n%n{#appName} en a besoin pour la reconnaissance de texte (Tesseract). Veuillez le télécharger depuis :%nhttps://aka.ms/vs/17/release/vc_redist.x64.exe%n%nL'installation continue malgré tout.
+fr.VCRedistMissing=Le Visual C++ Redistributable (x64) est introuvable.%n%n{#appName} en a besoin pour la reconnaissance de texte (Tesseract). Télécharge-le depuis :%nhttps://aka.ms/vs/17/release/vc_redist.x64.exe%n%nL'installation continue malgré tout.
 es.Run=Iniciar {#appName}
 es.DesktopIcon=Crear un acceso directo en el escritorio
-es.VCRedistMissing=No se encontró el Visual C++ Redistributable (x64).%n%n{#appName} lo necesita para el reconocimiento de texto (Tesseract). Descárguelo desde:%nhttps://aka.ms/vs/17/release/vc_redist.x64.exe%n%nLa instalación continuará de todos modos.
+es.VCRedistMissing=No se encontró el Visual C++ Redistributable (x64).%n%n{#appName} lo necesita para el reconocimiento de texto (Tesseract). Descárgalo desde:%nhttps://aka.ms/vs/17/release/vc_redist.x64.exe%n%nLa instalación continuará de todos modos.
 
 [Tasks]
 Name: desktopicon; Description: "{cm:DesktopIcon}"; Flags: unchecked
